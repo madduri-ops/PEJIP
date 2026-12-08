@@ -15,7 +15,7 @@ dependencies = [
     "anthropic==1.11.0",
     "boto3==1.43.108",
     "cryptography==50.0.2",
-    "fastapi==0.142.2",
+    "fastapi==0.143.0",
     "httpx==0.28.1",
     # Transitive (FastAPI), pinned because 1.46 deprecates the module FastAPI
     # imports and the tests treat warnings as errors. Lift when FastAPI moves on.
