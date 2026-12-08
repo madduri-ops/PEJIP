@@ -20,6 +20,11 @@ Security. Releasing is described in [CONTRIBUTING.md](CONTRIBUTING.md#releasing)
 - Confidentiality rule for this public repository (policy section 16) and a
   `LICENSE` file (© Zephyr Consultants LLC, all rights reserved).
 
+### Security
+
+- Base image updated to python:3.12.16-alpine, which fixes CVE-2026-115557 in
+  Python 3.12.15.
+
 - Settings shows how to change your search: a short how-to at the top, "editable"
   on the two sections you can change, and a Save settings button at the end of each.
 
