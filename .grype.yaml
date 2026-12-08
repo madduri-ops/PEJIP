@@ -12,3 +12,48 @@ ignore:
     package:
       name: zlib
       version: 1.3.2-r0
+
+  # busybox (also busybox-binsh, ssl_client) and sqlite-libs in the
+  # python:3.12-alpine base, digest f78d4aeebc79. No fixed Alpine package
+  # exists yet (grype fix state empty, 2026-12-08). Accepted by Babu for 30 days
+  # in PR #104: remove by 2027-01-07, or as soon as a fixed base image ships.
+  - vulnerability: CVE-2026-38753
+    package:
+      name: busybox
+      version: 1.38.0-r9
+  - vulnerability: CVE-2026-38753
+    package:
+      name: busybox-binsh
+      version: 1.38.0-r9
+  - vulnerability: CVE-2026-38753
+    package:
+      name: ssl_client
+      version: 1.38.0-r9
+  - vulnerability: CVE-2026-38754
+    package:
+      name: busybox
+      version: 1.38.0-r9
+  - vulnerability: CVE-2026-38754
+    package:
+      name: busybox-binsh
+      version: 1.38.0-r9
+  - vulnerability: CVE-2026-38754
+    package:
+      name: ssl_client
+      version: 1.38.0-r9
+  - vulnerability: CVE-2026-38755
+    package:
+      name: busybox
+      version: 1.38.0-r9
+  - vulnerability: CVE-2026-38755
+    package:
+      name: busybox-binsh
+      version: 1.38.0-r9
+  - vulnerability: CVE-2026-38755
+    package:
+      name: ssl_client
+      version: 1.38.0-r9
+  - vulnerability: CVE-2026-119586
+    package:
+      name: sqlite-libs
+      version: 3.54.1-r0

@@ -24,6 +24,9 @@ Security. Releasing is described in [CONTRIBUTING.md](CONTRIBUTING.md#releasing)
 
 - Base image updated to python:3.12.16-alpine, which fixes CVE-2026-115557 in
   Python 3.12.15.
+- Image scan exceptions, accepted for 30 days (until 2027-01-07): busybox
+  CVE-2026-38753/38754/38755 and sqlite-libs CVE-2026-119586 in the Alpine base,
+  which have no fixed package yet. Pinned to the exact package versions.
 
 - Settings shows how to change your search: a short how-to at the top, "editable"
   on the two sections you can change, and a Save settings button at the end of each.
