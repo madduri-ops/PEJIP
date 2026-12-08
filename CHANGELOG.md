@@ -12,6 +12,22 @@ Security. Releasing is described in [CONTRIBUTING.md](CONTRIBUTING.md#releasing)
 
 ### Added
 
+- Coding standards shared with Babu's other repositories
+  (`docs/CODING_STANDARDS.md`): complexity ratchet, silenced-check guardrail,
+  dependency license gate, CycloneDX SBOMs with checksums and signed build
+  provenance for the wheel, image and releases, Hypothesis property tests for
+  scoring, weekly mutation testing, and portal visual regression.
+- Confidentiality rule for this public repository (policy section 16) and a
+  `LICENSE` file (© Zephyr Consultants LLC, all rights reserved).
+
+### Security
+
+- Base image updated to python:3.12.16-alpine, which fixes CVE-2026-115557 in
+  Python 3.12.15.
+- Image scan exceptions, accepted for 30 days (until 2027-01-07): busybox
+  CVE-2026-38753/38754/38755 and sqlite-libs CVE-2026-119586 in the Alpine base,
+  which have no fixed package yet. Pinned to the exact package versions.
+
 - Settings shows how to change your search: a short how-to at the top, "editable"
   on the two sections you can change, and a Save settings button at the end of each.
 

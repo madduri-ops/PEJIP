@@ -9,6 +9,7 @@ description = "Personal Executive Job Intelligence Platform: finds, ranks and ex
 readme = "README.md"
 requires-python = ">=3.12"
 license = "LicenseRef-Proprietary"
+license-files = ["LICENSE"]
 # Runtime dependencies, pinned exactly. Dependabot (pip) keeps them current.
 dependencies = [
     "anthropic==1.11.0",
@@ -16,6 +17,9 @@ dependencies = [
     "cryptography==50.0.2",
     "fastapi==0.142.2",
     "httpx==0.28.1",
+    # Transitive (FastAPI), pinned because 1.46 deprecates the module FastAPI
+    # imports and the tests treat warnings as errors. Lift when FastAPI moves on.
+    "opentelemetry-api==1.45.3",
     "pydantic==2.13.5",
     "PyYAML==6.0.3",
     "SQLAlchemy==2.1.3",
@@ -28,8 +32,14 @@ dev = [
     "bandit==1.9.4",
     "build==1.6.1",
     "coverage[toml]==7.16.2",
+    "cyclonedx-bom==9.0.2",
+    "hypothesis==6.170.33",
+    "mutmut==3.10.0",
     "mypy==2.4.0",
+    "pip-licenses==6.0.1",
     "pre-commit==4.6.2",
+    "pillow==13.0.0",
+    "playwright==1.65.3",
     "pytest==9.1.1",
     "pytest-cov==7.1.0",
     "respx==0.23.1",
@@ -91,6 +101,8 @@ known-first-party = ["pejip", "ci"]
 "tests/**" = ["S101", "PLR2004"]
 # Gate scripts print their findings for the CI log.
 "ci/**" = ["T201"]
+# The visual regression tool prints the pages it shot and what changed.
+"tests/visual/**" = ["T201"]
 
 [tool.mypy]
 strict = true
@@ -108,3 +120,14 @@ ignore_missing_imports = true
 
 [tool.bandit]
 exclude_dirs = ["tests"]
+
+# Mutation testing of the scoring formulas (docs/CODING_STANDARDS.md, section 7).
+# Runs weekly in .github/workflows/mutation.yml; ci/mutation_gate.py holds the
+# score to the baseline in .mutation-baseline.json.
+[tool.mutmut]
+source_paths = ["src/pejip/scoring.py"]
+pytest_add_cli_args_test_selection = [
+    "tests/unit/test_scoring.py",
+    "tests/unit/test_scoring_properties.py",
+]
+also_copy = ["src", "tests", "ci", "config", "examples", "eval"]

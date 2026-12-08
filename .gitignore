@@ -26,3 +26,4 @@ output/
 
 # Local uv runs create this; the project pins dependencies in pyproject.toml.
 uv.lock
+mutants/

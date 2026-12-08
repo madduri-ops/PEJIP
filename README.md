@@ -158,7 +158,8 @@ stay out of the repository: point `PEJIP_COMPANIES` at a copy of
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and the [build policy](docs/BUILD_POLICY.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md), the [build policy](docs/BUILD_POLICY.md) and the
+[coding standards](docs/CODING_STANDARDS.md).
 
 ## Security
 
@@ -167,5 +168,6 @@ vulnerability are in [docs/SECURITY.md](docs/SECURITY.md).
 
 ## License
 
-Private project. All rights reserved; no license is granted to use, copy or
-distribute this code.
+© 2026 Zephyr Consultants LLC. All rights reserved. The code is public for
+reference only; no license is granted to use, copy or distribute it. See
+[LICENSE](LICENSE).

@@ -2,9 +2,13 @@
 
 This is the binding CI/CD policy for PEJIP. Every change, by a person or by Claude,
 must comply with it. When the policy changes, update this file in the same change
-(see [Keeping this policy current](#keeping-this-policy-current)).
+(see [Keeping this policy current](#keeping-this-policy-current)). The coding
+practices shared with Babu's other repositories (strict typing, complexity limits,
+supply chain, licenses, guardrails for AI-written code, errors and logging,
+mutation, property-based and visual tests) are in
+[CODING_STANDARDS.md](CODING_STANDARDS.md) and bind in the same way.
 
-_Owner: Babu (@madduri-ops). Last updated: 2026-10-06._
+_Owner: Babu (@madduri-ops). Last updated: 2026-12-08._
 
 ## 1. Code quality and coverage
 
@@ -269,6 +273,19 @@ notes. It is treated as personal data.
   environment, and a failed post-deploy health gate rolls back automatically.
 - **Data migrations:** schema migrations are backward compatible with the previous
   release so a rollback does not break on the new schema.
+
+## 16. Confidentiality
+
+PEJIP's repository is public, so everything committed here is published.
+
+- **Only cleared material is published.** Nothing about Zephyr's other products,
+  clients or plans goes in this repository, its issues, PRs or release notes
+  unless Babu has cleared it.
+- **Never published:** patent material, PRD or design details of other Zephyr
+  products (CyberSecurity-KRI, ASIMP, the AI assessment), client names or client
+  data, and Babu's private inputs (ADR-0009 keeps those outside the repository).
+- Every PR carries a confidentiality checkbox in its template.
+- Copyright: "© Zephyr Consultants LLC. All rights reserved." See `LICENSE`.
 
 ## Keeping this policy current
 
