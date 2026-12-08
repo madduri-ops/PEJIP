@@ -94,6 +94,30 @@ Language-specific setup for any other part of the app is added here as it lands.
 3. Run the hooks and the test suite locally.
 4. Open a pull request. It merges (squash only) once every gate is green.
 
+### Coding-standard checks
+
+These run in CI ([docs/CODING_STANDARDS.md](docs/CODING_STANDARDS.md)); run them
+locally before a PR:
+
+```bash
+python -m ci.quality_ratchet python src ci tests        # complexity and size limits
+git diff -U0 origin/main...HEAD | python -m ci.guardrails  # no silenced checks
+pytest tests/unit/test_scoring_properties.py             # Hypothesis properties
+```
+
+- If you simplify a function listed in `.complexity-baseline.json`, lower the
+  baseline in the same PR with `--update`. The tool refuses to raise it.
+- A bug fix commits its failing test first, then the fix.
+- Visual regression: `playwright install chromium`, then
+  `python -m tests.visual.snapshots shoot before/` on `main` and `shoot after/` on
+  your branch, and `compare before/ after/`. For an intended change, add the
+  `visual-change` label to the PR after checking the images, and re-run the job.
+- Mutation testing (weekly in CI): `mutmut run`, then
+  `mutmut results --all true | python -m ci.mutation_gate`. After adding tests that
+  kill survivors, raise the baseline with `--update`.
+- License gate: `pip-licenses --python <runtime venv python> --ignore-packages pejip
+  --format=json --output-file licenses.json && python -m ci.license_gate pip licenses.json`.
+
 Never push directly to `main`, and never weaken a gate to get a PR through. Loosening
 a gate needs Babu's explicit approval in the PR.
 

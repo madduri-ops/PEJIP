@@ -21,3 +21,4 @@ architecture, update [docs/architecture/](../architecture/) in the same PR.
 | [0009](0009-private-inputs-outside-the-public-repository.md) | Keep Babu's private inputs outside the public repository | Accepted |
 | [0010](0010-one-deployment-separate-accounts.md) | One deployment, with each account's data kept separate | Accepted |
 | [0011](0011-title-is-one-signal-of-level.md) | A job title is one signal of level, not a gate | Accepted |
+| [0012](0012-shared-coding-standards.md) | Adopt the coding standards shared across Babu's repositories | Accepted |

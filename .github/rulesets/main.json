@@ -8,6 +8,7 @@
   "rules": [
     { "type": "deletion" },
     { "type": "non_fast_forward" },
+    { "type": "required_signatures" },
     {
       "type": "pull_request",
       "parameters": {
@@ -38,7 +39,9 @@
           { "context": "Evaluation set (live model)", "integration_id": 15368 },
           { "context": "Golden evaluation set", "integration_id": 15368 },
           { "context": "Rollback drill", "integration_id": 15368 },
-          { "context": "Container image", "integration_id": 15368 }
+          { "context": "Container image", "integration_id": 15368 },
+          { "context": "Licenses and SBOM", "integration_id": 15368 },
+          { "context": "Visual regression", "integration_id": 15368 }
         ]
       }
     }

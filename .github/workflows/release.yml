@@ -28,13 +28,15 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      id-token: write
+      attestations: write
     outputs:
       version: ${{ steps.version.outputs.version }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
       - name: Version from pyproject.toml, checked against CHANGELOG.md
@@ -60,6 +62,29 @@ jobs:
         run: >-
           gh release create "v${VERSION}" --target "${GITHUB_SHA}"
           --title "v${VERSION}" --notes-file release-notes.md
+      # Supply chain (docs/CODING_STANDARDS.md section 3): the release carries its
+      # wheel, a CycloneDX SBOM of what it installs, checksums, and signed build
+      # provenance that `gh attestation verify` checks.
+      - name: Build the wheel and SBOM
+        run: |
+          python -m venv "${RUNNER_TEMP}/build"
+          "${RUNNER_TEMP}/build/bin/pip" install "build==1.6.1" "cyclonedx-bom==9.0.2"
+          "${RUNNER_TEMP}/build/bin/python" -m build --wheel --outdir dist
+          python -m venv "${RUNNER_TEMP}/runtime"
+          "${RUNNER_TEMP}/runtime/bin/pip" install dist/*.whl
+          "${RUNNER_TEMP}/build/bin/cyclonedx-py" environment "${RUNNER_TEMP}/runtime/bin/python" \
+            --output-format JSON -o dist/pejip-sbom.cdx.json
+          (cd dist && sha256sum ./* > SHA256SUMS)
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            dist/*.whl
+            dist/pejip-sbom.cdx.json
+      - name: Attach to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: gh release upload "v${VERSION}" dist/*
 
   image:
     name: Tag the release image
@@ -73,16 +98,16 @@ jobs:
       REPOSITORY: pejip
       VERSION: ${{ needs.release.outputs.version }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
       # The image is tagged with the last commit that changed what goes into it.
       - id: image
         run: echo "sha=$(python -m ci.release image-commit "${GITHUB_SHA}")" >> "${GITHUB_OUTPUT}"
-      - uses: aws-actions/configure-aws-credentials@v6
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
           aws-region: us-west-2

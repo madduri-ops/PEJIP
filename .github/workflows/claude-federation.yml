@@ -36,8 +36,8 @@ jobs:
       ANTHROPIC_FEDERATION_RULE_ID: fdrl_01CtwDVHviL3ksZcu5qotT3G
       ANTHROPIC_SERVICE_ACCOUNT_ID: svac_01Sv6EquQ5ayA76z1avc8P6e
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           cache: pip

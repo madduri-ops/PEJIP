@@ -27,6 +27,26 @@ adding code, tests, CI workflows or infrastructure. In short:
 - AWS hosting (policy section 5.1, ADR-0001): PEJIP runs in account `275704950192`, `us-west-2`, fully isolated from the KRI dashboard: own state bucket, VPC, ALB, ECR repo, ECS service, KMS key and IAM roles, all named `pejip-*` and tagged `Project = PEJIP`; GitHub deploys via the `pejip-github-deploy` OIDC role (main only). Never reference or modify KRI resources. The one long-lived secret is the ranking routine's key (ADR-0008, approved by Babu): it opens only `/api/ranking/*`, AWS holds just its hash, and it is rotated every 90 days.
 - Dependabot covers every package ecosystem, pre-commit hooks run locally and in CI, and `CONTRIBUTING.md` stays current.
 
+## Coding standards
+
+[docs/CODING_STANDARDS.md](docs/CODING_STANDARDS.md) is binding, the same in all of
+Babu's repositories: `mypy --strict`; complexity 10, 60-line functions, 500-line
+files, 5 parameters and nesting 4, with existing breaches in the shrink-only
+`.complexity-baseline.json`; SBOM, checksums and signed provenance; only allowlisted
+dependency licenses (exceptions in `.license-exceptions.json`, with Babu's OK); a bug
+fix starts with a failing test; a new dependency states its reason; API names are
+checked against the docs; nothing silences a check (`noqa`, `type: ignore`,
+`|| true` ...) without `reason:` on the same line; typed errors and redacted logs;
+weekly mutation testing of scoring (`.mutation-baseline.json` only goes up);
+Hypothesis properties for scoring; portal visual regression (label `visual-change`
+for an intended change).
+
+## Confidentiality
+
+The repository is public. Never commit patent, PRD or design details of other Zephyr
+products, client names or data, or Babu's private inputs (policy section 16). The
+legal name is **Zephyr Consultants LLC**.
+
 ## Product policies
 
 Sections 10 to 15 of the build policy, in short:

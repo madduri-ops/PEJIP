@@ -73,9 +73,11 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
+      id-token: write
+      attestations: write
     steps:
-      - uses: actions/checkout@v7
-      - uses: dorny/paths-filter@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
         id: filter
         with:
           filters: |
@@ -107,7 +109,7 @@ jobs:
           exit 1
       # Report mode keeps every finding in the artifact; the severity gate decides.
       - if: steps.build.outputs.needed
-        uses: anchore/scan-action@v7
+        uses: anchore/scan-action@e1165082ffb1fe366ebaf02d8526e7c4989ea9d2 # v7.4.0
         with:
           image: pejip:ci
           cache-db: true
@@ -115,7 +117,7 @@ jobs:
           output-format: json
           output-file: grype-image-report.json
       - if: steps.build.outputs.needed
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
       - if: steps.build.outputs.needed
@@ -128,15 +130,35 @@ jobs:
             | "\(.vulnerability.id) \(.artifact.name) \(.artifact.version) fix=\(.vulnerability.fix.state) \(.vulnerability.fix.versions | join(","))"' \
             grype-image-report.json | sort -u
       - if: always() && steps.build.outputs.needed
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: container-scan-report
           path: grype-image-report.json
           if-no-files-found: ignore
+      # SBOM of everything in the image, OS packages included (coding standards section 3).
+      - if: steps.build.outputs.needed
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          image: pejip:ci
+          format: cyclonedx-json
+          output-file: pejip-image-sbom.cdx.json
+          upload-artifact: false
+      - if: steps.build.outputs.needed
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: image-sbom
+          path: pejip-image-sbom.cdx.json
       - if: steps.build.outputs.needed && github.event_name != 'pull_request'
         run: docker save pejip:ci | gzip > pejip-image.tar.gz
+      # Signed provenance for the exact image that deploys, plus its SBOM.
       - if: steps.build.outputs.needed && github.event_name != 'pull_request'
-        uses: actions/upload-artifact@v7
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            pejip-image.tar.gz
+            pejip-image-sbom.cdx.json
+      - if: steps.build.outputs.needed && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: pejip-image
           path: pejip-image.tar.gz
@@ -164,14 +186,14 @@ jobs:
       REDEPLOY: ${{ inputs.image_tag && 'true' || '' }}
       APP_URL: ${{ vars.APP_URL || 'https://job-search.zephyr-mcg.com' }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - if: ${{ !env.REDEPLOY }}
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: pejip-image
       - if: ${{ !env.REDEPLOY }}
         run: gunzip -c pejip-image.tar.gz | docker load
-      - uses: aws-actions/configure-aws-credentials@v6
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         id: aws
         with:
           role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}

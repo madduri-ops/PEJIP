@@ -12,6 +12,14 @@ Security. Releasing is described in [CONTRIBUTING.md](CONTRIBUTING.md#releasing)
 
 ### Added
 
+- Coding standards shared with Babu's other repositories
+  (`docs/CODING_STANDARDS.md`): complexity ratchet, silenced-check guardrail,
+  dependency license gate, CycloneDX SBOMs with checksums and signed build
+  provenance for the wheel, image and releases, Hypothesis property tests for
+  scoring, weekly mutation testing, and portal visual regression.
+- Confidentiality rule for this public repository (policy section 16) and a
+  `LICENSE` file (© Zephyr Consultants LLC, all rights reserved).
+
 - Settings shows how to change your search: a short how-to at the top, "editable"
   on the two sections you can change, and a Save settings button at the end of each.
 
