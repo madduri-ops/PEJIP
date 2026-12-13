@@ -109,7 +109,7 @@ jobs:
           exit 1
       # Report mode keeps every finding in the artifact; the severity gate decides.
       - if: steps.build.outputs.needed
-        uses: anchore/scan-action@e1165082ffb1fe366ebaf02d8526e7c4989ea9d2 # v7.4.0
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
           image: pejip:ci
           cache-db: true
